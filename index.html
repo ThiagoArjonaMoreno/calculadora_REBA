@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- =========================================================================
+       CALCULADORA ERGONÔMICA DIDÁTICA — MÉTODO REBA (Rapid Entire Body Assessment)
+       Idealização e Autoria: Prof. Thiago Moreno
+       Finalidade: Uso exclusivamente didático para ensino, estudo e prática
+       do método REBA em aulas ministradas pelo Prof. Thiago Moreno (2026).
+       Referência Metodológica: Hignett, S., & McAtamney, L. (2000).
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora REBA Didática | Prof. Thiago Moreno</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Estilização dos cartões selecionáveis */
+    .option-card {
+      transition: all 0.18s ease-in-out;
+      cursor: pointer;
+    }
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: #0284c7;
+      box-shadow: 0 6px 14px -4px rgba(2, 132, 199, 0.15);
+    }
+    .option-card.selected {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 2px #0284c7;
+    }
+    .option-card.selected .badge-score {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
+    /* Checkboxes estilizados para ajustes e NR-17 */
+    .adj-pill {
+      transition: all 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .adj-pill.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .adj-pill.active-negative {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    /* Abas de navegação */
+    .step-tab.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    /* Estilos específicos para impressão / geração de PDF */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .step-section {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 1rem !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .option-card:not(.selected) {
+        display: none !important;
+      }
+      .option-card.selected {
+        border: 1px solid #334155 !important;
+        background-color: #f8fafc !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .cards-grid {
+        display: block !important;
+      }
+      textarea, input[type="text"], input[type="date"], select {
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+      }
+      .sticky-sidebar {
+        position: static !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- =========================================================================
+       CABEÇALHO INSTITUCIONAL E BANNER DIDÁTICO (PROF. THIAGO MORENO)
+       ========================================================================= -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Ícone Vetorial de Ergonomia / Biomecânica -->
+          <div class="bg-sky-600/20 border border-sky-500/40 p-2.5 rounded-xl shrink-0">
+            <svg class="w-8 h-8 text-sky-400" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="7" r="3.5" />
+              <path d="M18 11v10" />
+              <path d="M18 14l-6 4" />
+              <path d="M18 14l7-3" />
+              <path d="M18 21l-5 10" />
+              <path d="M18 21l6 9" />
+              <path d="M8 28a12 12 0 0 1 20 0" stroke-dasharray="2 3" stroke="#38bdf8" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                Ferramenta Acadêmica • Ergonomia &amp; SST
+              </span>
+              <span class="text-xs font-medium text-slate-300">
+                Idealização: <strong class="text-white">Prof. Thiago Moreno</strong>
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+              Calculadora Ergonômica REBA <span class="text-sky-400 font-semibold">(Rapid Entire Body Assessment)</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Ações Rápidas -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="loadExampleData()" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Exemplo de Aula
+          </button>
+          <button type="button" onclick="resetCalculator()" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Limpar
+          </button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Aviso Educacional Destacado -->
+      <div class="mt-4 bg-sky-950/70 border border-sky-700/60 rounded-xl px-4 py-3 flex items-start gap-3 text-xs sm:text-sm text-sky-100">
+        <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <p class="leading-relaxed">
+          <strong>Aviso Didático:</strong> Esta calculadora interativa foi idealizada e desenvolvida pelo <strong>Prof. Thiago Moreno</strong> exclusivamente para fins de estudo, demonstração e prática do método REBA (Hignett &amp; McAtamney, 2000) em ambientes de aulas e capacitações ministradas pelo autor.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       NAVEGAÇÃO POR ETAPAS (MODO PASSO A PASSO OU VISÃO COMPLETA)
+       ========================================================================= -->
+  <div class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+        <button type="button" onclick="setViewStep('all')" id="tab-all" class="step-tab active px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 transition">
+          Visão Completa
+        </button>
+        <button type="button" onclick="setViewStep('context')" id="tab-context" class="step-tab px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          1. Atividade &amp; NR-17
+        </button>
+        <button type="button" onclick="setViewStep('groupA')" id="tab-groupA" class="step-tab px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          2. Grupo A (Tronco, Pescoço, Pernas)
+        </button>
+        <button type="button" onclick="setViewStep('groupB')" id="tab-groupB" class="step-tab px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          3. Grupo B (Membros Superiores)
+        </button>
+        <button type="button" onclick="setViewStep('activity')" id="tab-activity" class="step-tab px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          4. Atividade &amp; Síntese
+        </button>
+      </div>
+      <div class="text-xs text-slate-500 hidden lg:block">
+        Selecione os cartões ilustrados para atualizar a matriz REBA em tempo real.
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONTEÚDO PRINCIPAL (2 COLUNAS NO DESKTOP: FORMULÁRIO + PAINEL DE RESULTADO)
+       ========================================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLUNA ESQUERDA: PASSO A PASSO DA AVALIAÇÃO (8 colunas) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- ===================================================================
+             SEÇÃO 1: IDENTIFICAÇÃO DA TAREFA, NR-17 E OBSERVAÇÕES
+             =================================================================== -->
+        <section id="sec-context" class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Etapa 1 • Contextualização Ergonômica</span>
+              <h2 class="text-lg font-bold text-slate-900">Identificação da Atividade e Correlatos da NR-17</h2>
+            </div>
+            <span class="text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Registro de Aula</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="taskName" class="block text-xs font-semibold text-slate-700 mb-1">Tarefa / Posto de Trabalho Analisado</label>
+              <input type="text" id="taskName" placeholder="Ex.: Paletização manual de caixas na expedição" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+            </div>
+            <div>
+              <label for="sectorName" class="block text-xs font-semibold text-slate-700 mb-1">Setor / GSE (Grupo Similar de Exposição)</label>
+              <input type="text" id="sectorName" placeholder="Ex.: Logística / Auxiliar de Almoxarifado" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+            </div>
+            <div>
+              <label for="evaluatorName" class="block text-xs font-semibold text-slate-700 mb-1">Aluno(a) / Avaliador(a)</label>
+              <input type="text" id="evaluatorName" placeholder="Nome do(a) estudante ou equipe" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+            </div>
+            <div>
+              <label for="evalDate" class="block text-xs font-semibold text-slate-700 mb-1">Data da Observação</label>
+              <input type="date" id="evalDate" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label for="activityDesc" class="block text-xs font-semibold text-slate-700 mb-1">Descrição Detalhada da Atividade Observada (Ciclo, Posturas Críticas e Demandas)</label>
+            <textarea id="activityDesc" rows="3" placeholder="Descreva a sequência operacional observada, frequência de movimentos, altura de pega/deposição, peso manuseado e exigências visuais ou cognitivas..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"></textarea>
+          </div>
+
+          <!-- Itens da NR-17 -->
+          <div class="mt-4 pt-4 border-t border-slate-100">
+            <label class="block text-xs font-semibold text-slate-700 mb-2">
+              Itens Correlatos da NR-17 (Ergonomia — Portaria MTP n.º 423/2021)
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="nr17-checkboxes">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                <input type="checkbox" value="17.4 - Organização do trabalho (ritmo, pausas, exigência de tempo)" class="nr17-item mt-0.5 rounded text-sky-600 focus:ring-sky-500" />
+                <span><strong>17.4</strong> Organização do trabalho (ritmo, pausas, normas de produção)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                <input type="checkbox" value="17.5 - Levantamento, transporte e descarga individual de cargas" class="nr17-item mt-0.5 rounded text-sky-600 focus:ring-sky-500" />
+                <span><strong>17.5</strong> Levantamento, transporte e descarga individual de cargas</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                <input type="checkbox" value="17.6 - Mobiliário dos postos de trabalho (bancadas, assentos, alcances)" class="nr17-item mt-0.5 rounded text-sky-600 focus:ring-sky-500" />
+                <span><strong>17.6</strong> Mobiliário dos postos de trabalho (alturas, alcances, assentos)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                <input type="checkbox" value="17.7 - Trabalho com máquinas, equipamentos e ferramentas manuais" class="nr17-item mt-0.5 rounded text-sky-600 focus:ring-sky-500" />
+                <span><strong>17.7</strong> Máquinas, equipamentos e ferramentas manuais (empunhadura/pega)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs sm:col-span-2">
+                <input type="checkbox" value="17.8 - Condições de conforto no ambiente de trabalho (iluminação, ruído, temperatura)" class="nr17-item mt-0.5 rounded text-sky-600 focus:ring-sky-500" />
+                <span><strong>17.8</strong> Condições de conforto no ambiente de trabalho (iluminância, conforto térmico e acústico)</span>
+              </label>
+            </div>
+            <div class="mt-2.5">
+              <input type="text" id="nr17Custom" placeholder="Outros subitens específicos da NR-17 (ex.: 17.5.2, 17.6.3, Anexo I ou II)..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+            </div>
+          </div>
+
+          <!-- Observações Técnicas -->
+          <div class="mt-4">
+            <label for="techNotes" class="block text-xs font-semibold text-slate-700 mb-1">Observações Técnicas e Recomendações de Melhoria Ergonômica</label>
+            <textarea id="techNotes" rows="2" placeholder="Registre achados relevantes, hipóteses de reprojeto do posto, dispositivos auxiliares ou medidas administrativas..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"></textarea>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SEÇÃO 2: GRUPO A — TRONCO, PESCOÇO, PERNAS E CARGA/FORÇA
+             =================================================================== -->
+        <div id="sec-groupA" class="space-y-6">
+          <!-- PASSO 1: TRONCO -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Grupo A • Passo 1</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Posição do Tronco</h3>
+              </div>
+              <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
+                Pontuação Tronco: <span id="badge-trunk">1</span> pt(s)
+              </span>
+            </div>
+
+            <div class="cards-grid grid grid-cols-2 sm:grid-cols-4 gap-3" id="trunk-options">
+              <!-- Opção 1: Ereto -->
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('trunk', 1, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="50" y1="12" x2="50" y2="88" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <circle cx="50" cy="22" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                  <line x1="50" y1="29" x2="50" y2="58" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="46" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="54" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <text x="56" y="42" font-size="9" fill="#0284c7" font-weight="bold">0°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">1 ponto</span>
+                <span class="text-xs font-semibold text-slate-800">Ereto / Neutro</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Alinhado à vertical</span>
+              </div>
+
+              <!-- Opção 2: Flexão 0-20 ou Extensão 0-20 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('trunk', 2, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="50" y1="12" x2="50" y2="88" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <path d="M50 38 A20 20 0 0 1 57 39" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                  <circle cx="60" cy="24" r="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                  <line x1="58" y1="31" x2="50" y2="58" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="46" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="54" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <text x="63" y="44" font-size="9" fill="#d97706" font-weight="bold">≤20°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">2 pontos</span>
+                <span class="text-xs font-semibold text-slate-800">Flexão 0°–20° ou Extensão 0°–20°</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Inclinação leve</span>
+              </div>
+
+              <!-- Opção 3: Flexão 20-60 ou Extensão >20 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('trunk', 3, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="50" y1="12" x2="50" y2="88" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <path d="M50 36 A22 22 0 0 1 67 44" fill="none" stroke="#ea580c" stroke-width="2"/>
+                  <circle cx="72" cy="31" r="7" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+                  <line x1="67" y1="36" x2="50" y2="58" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="46" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="54" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <text x="68" y="53" font-size="9" fill="#ea580c" font-weight="bold">20–60°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">3 pontos</span>
+                <span class="text-xs font-semibold text-slate-800">Flexão 20°–60° ou Extensão &gt;20°</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Inclinação moderada</span>
+              </div>
+
+              <!-- Opção 4: Flexão >60 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('trunk', 4, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="50" y1="12" x2="50" y2="88" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <path d="M50 38 A20 20 0 0 1 70 56" fill="none" stroke="#dc2626" stroke-width="2"/>
+                  <circle cx="82" cy="52" r="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                  <line x1="75" y1="54" x2="50" y2="58" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="46" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="50" y1="58" x2="54" y2="86" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <text x="65" y="70" font-size="9" fill="#dc2626" font-weight="bold">&gt;60°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">4 pontos</span>
+                <span class="text-xs font-semibold text-slate-800">Flexão &gt; 60°</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Inclinação acentuada</span>
+              </div>
+            </div>
+
+            <!-- Ajuste do Tronco -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">Ajuste adicional:</span>
+              <button type="button" id="adj-trunkTwist" onclick="toggleAdjustment('trunkTwist')" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                +1 pt • Tronco com torção (rotação) ou inclinação lateral
+              </button>
+            </div>
+          </section>
+
+          <!-- PASSO 2: PESCOÇO -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Grupo A • Passo 2</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Posição do Pescoço</h3>
+              </div>
+              <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
+                Pontuação Pescoço: <span id="badge-neck">1</span> pt(s)
+              </span>
+            </div>
+
+            <div class="cards-grid grid grid-cols-1 sm:grid-cols-2 gap-3" id="neck-options">
+              <!-- Opção 1: Flexão 0-20 -->
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('neck', 1, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="48" y1="10" x2="48" y2="85" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <line x1="48" y1="50" x2="48" y2="85" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="48" y1="50" x2="53" y2="33" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="55" cy="24" r="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                  <text x="66" y="34" font-size="10" fill="#0284c7" font-weight="bold">0–20°</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">1 ponto</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Flexão entre 0° e 20°</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Cabeça neutra ou levemente inclinada à frente.</p>
+                </div>
+              </div>
+
+              <!-- Opção 2: Flexão >20 ou Extensão -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('neck', 2, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="48" y1="10" x2="48" y2="85" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <line x1="48" y1="50" x2="48" y2="85" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="48" y1="50" x2="64" y2="38" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="72" cy="32" r="9" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+                  <text x="58" y="20" font-size="10" fill="#ea580c" font-weight="bold">&gt;20° / Ext.</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">2 pontos</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Flexão &gt; 20° ou em Extensão</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Cabeça muito abaixada ou inclinada para trás.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ajuste do Pescoço -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">Ajuste adicional:</span>
+              <button type="button" id="adj-neckTwist" onclick="toggleAdjustment('neckTwist')" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                +1 pt • Pescoço com torção (rotação) ou inclinação lateral
+              </button>
+            </div>
+          </section>
+
+          <!-- PASSO 3: PERNAS -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Grupo A • Passo 3</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Suporte e Posição das Pernas</h3>
+              </div>
+              <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
+                Pontuação Pernas: <span id="badge-legs">1</span> pt(s)
+              </span>
+            </div>
+
+            <div class="cards-grid grid grid-cols-1 sm:grid-cols-2 gap-3" id="legs-options">
+              <!-- Opção 1: Bilateral / Andando / Sentado -->
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('legs', 1, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="20" y1="88" x2="80" y2="88" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="50" y1="18" x2="50" y2="46" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="44" y1="46" x2="42" y2="86" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="56" y1="46" x2="58" y2="86" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                  <text x="24" y="16" font-size="9" fill="#0284c7" font-weight="bold">Apoio Bilateral</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">1 ponto</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Suporte bilateral, andando ou sentado</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Peso distribuído de forma estável em ambos os pés ou sentado.</p>
+                </div>
+              </div>
+
+              <!-- Opção 2: Unilateral / Instável -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('legs', 2, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="20" y1="88" x2="80" y2="88" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="48" y1="18" x2="48" y2="46" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="45" y1="46" x2="45" y2="86" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+                  <polyline points="54,46 66,60 56,72" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="20" y="16" font-size="9" fill="#ea580c" font-weight="bold">Unilateral / Instável</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">2 pontos</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Suporte unilateral ou postura instável</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Apoio em uma perna, peso assimétrico ou superfície instável.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ajuste de Flexão dos Joelhos -->
+            <div class="mt-3 pt-3 border-t border-slate-100">
+              <span class="block text-xs font-semibold text-slate-600 mb-2">Ajuste adicional por flexão dos joelhos (quando em pé / agachado):</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="knee-0" onclick="selectKneeFlex(0)" class="adj-pill active text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300">
+                  0 pt • Joelhos estendidos (&lt;30°) ou sentado
+                </button>
+                <button type="button" id="knee-1" onclick="selectKneeFlex(1)" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                  +1 pt • Flexão de joelhos entre 30° e 60°
+                </button>
+                <button type="button" id="knee-2" onclick="selectKneeFlex(2)" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                  +2 pts • Flexão de joelhos &gt; 60° (agachado)
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PASSO 4: CARGA / FORÇA (GRUPO A) -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Grupo A • Passo 4</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Carga ou Força Exercida</h3>
+              </div>
+              <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
+                Pontuação Carga: <span id="badge-load">0</span> pt(s)
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="load-options">
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 text-center" onclick="selectOption('load', 0, this)">
+                <span class="badge-score text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 pontos</span>
+                <div class="text-sm font-bold text-slate-800 mt-1.5">&lt; 5 kg</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Carga leve ou ausência de carga externa</p>
+              </div>
+              <div class="option-card rounded-xl border border-slate-200 p-3 text-center" onclick="selectOption('load', 1, this)">
+                <span class="badge-score text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">1 ponto</span>
+                <div class="text-sm font-bold text-slate-800 mt-1.5">5 kg a 10 kg</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Carga moderada manuseada ou sustentada</p>
+              </div>
+              <div class="option-card rounded-xl border border-slate-200 p-3 text-center" onclick="selectOption('load', 2, this)">
+                <span class="badge-score text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">2 pontos</span>
+                <div class="text-sm font-bold text-slate-800 mt-1.5">&gt; 10 kg</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Carga elevada ou esforço físico intenso</p>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">Ajuste adicional:</span>
+              <button type="button" id="adj-loadShock" onclick="toggleAdjustment('loadShock')" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                +1 pt • Choque mecânico, tranco ou aplicação rápida/brusca de força
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===================================================================
+             SEÇÃO 3: GRUPO B — BRAÇOS, ANTEBRAÇOS, PUNHOS E PEGA
+             =================================================================== -->
+        <div id="sec-groupB" class="space-y-6">
+          <!-- PASSO 5: BRAÇOS (OMBROS) -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Grupo B • Passo 5</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Posição dos Braços (Ombros)</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="evaluatedSide" aria-label="Lado avaliado" class="text-xs font-medium rounded-lg border border-slate-300 px-2.5 py-1 bg-slate-50 text-slate-700">
+                  <option value="Lado Direito (mais exigido)">Lado Direito</option>
+                  <option value="Lado Esquerdo (mais exigido)">Lado Esquerdo</option>
+                  <option value="Bilateral (simétrico)">Bilateral</option>
+                </select>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">
+                  Pontuação Braço: <span id="badge-upperArm">1</span> pt(s)
+                </span>
+              </div>
+            </div>
+
+            <div class="cards-grid grid grid-cols-2 sm:grid-cols-4 gap-3" id="upperArm-options">
+              <!-- Opção 1: 0-20 -->
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('upperArm', 1, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="45" y1="15" x2="45" y2="85" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="45" cy="32" r="4" fill="#0284c7"/>
+                  <line x1="45" y1="32" x2="52" y2="62" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                  <text x="56" y="54" font-size="9" fill="#0284c7" font-weight="bold">0–20°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">1 ponto</span>
+                <span class="text-xs font-semibold text-slate-800">Flexão / Extensão 0°–20°</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Braço junto ao tronco</span>
+              </div>
+
+              <!-- Opção 2: Extensão >20 ou Flexão 20-45 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('upperArm', 2, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="42" y1="15" x2="42" y2="85" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="42" cy="32" r="4" fill="#d97706"/>
+                  <line x1="42" y1="32" x2="64" y2="54" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                  <text x="58" y="42" font-size="9" fill="#d97706" font-weight="bold">20–45°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">2 pontos</span>
+                <span class="text-xs font-semibold text-slate-800">Flexão 20°–45° ou Extensão &gt;20°</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Elevação leve à frente ou atrás</span>
+              </div>
+
+              <!-- Opção 3: Flexão 45-90 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('upperArm', 3, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="38" y1="15" x2="38" y2="85" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="38" cy="36" r="4" fill="#ea580c"/>
+                  <line x1="38" y1="36" x2="72" y2="40" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+                  <text x="52" y="28" font-size="9" fill="#ea580c" font-weight="bold">45–90°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">3 pontos</span>
+                <span class="text-xs font-semibold text-slate-800">Flexão 45°–90°</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Braço até a linha do ombro</span>
+              </div>
+
+              <!-- Opção 4: Flexão >90 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center" onclick="selectOption('upperArm', 4, this)">
+                <svg class="w-24 h-24 mb-2" viewBox="0 0 100 100">
+                  <line x1="38" y1="20" x2="38" y2="88" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="38" cy="44" r="4" fill="#dc2626"/>
+                  <line x1="38" y1="44" x2="64" y2="18" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                  <text x="58" y="34" font-size="9" fill="#dc2626" font-weight="bold">&gt;90°</text>
+                </svg>
+                <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">4 pontos</span>
+                <span class="text-xs font-semibold text-slate-800">Flexão &gt; 90°</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Braço elevado acima do ombro</span>
+              </div>
+            </div>
+
+            <!-- Ajustes do Braço -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">Ajustes adicionais:</span>
+              <button type="button" id="adj-shoulderRaised" onclick="toggleAdjustment('shoulderRaised')" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                +1 pt • Ombro elevado
+              </button>
+              <button type="button" id="adj-armAbducted" onclick="toggleAdjustment('armAbducted')" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                +1 pt • Braço abduzido ou rodado
+              </button>
+              <button type="button" id="adj-armSupported" onclick="toggleAdjustment('armSupported')" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                -1 pt • Braço apoiado ou peso sustentado
+              </button>
+            </div>
+          </section>
+
+          <!-- PASSO 6: ANTEBRAÇOS -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Grupo B • Passo 6</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Posição dos Antebraços (Cotovelo)</h3>
+              </div>
+              <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">
+                Pontuação Antebraço: <span id="badge-lowerArm">1</span> pt(s)
+              </span>
+            </div>
+
+            <div class="cards-grid grid grid-cols-1 sm:grid-cols-2 gap-3" id="lowerArm-options">
+              <!-- Opção 1: Flexão 60-100 -->
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('lowerArm', 1, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="35" y1="20" x2="35" y2="58" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="35" cy="58" r="4" fill="#0284c7"/>
+                  <line x1="35" y1="58" x2="72" y2="54" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M35 45 A13 13 0 0 1 48 57" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="48" y="44" font-size="9" fill="#0284c7" font-weight="bold">60–100°</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">1 ponto</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Flexão entre 60° e 100°</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Faixa funcional neutra do cotovelo.</p>
+                </div>
+              </div>
+
+              <!-- Opção 2: Flexão <60 ou >100 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('lowerArm', 2, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="35" y1="18" x2="35" y2="54" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="35" cy="54" r="4" fill="#ea580c"/>
+                  <line x1="35" y1="54" x2="56" y2="82" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+                  <text x="46" y="48" font-size="9" fill="#ea580c" font-weight="bold">&lt;60° / &gt;100°</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">2 pontos</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Flexão &lt; 60° ou &gt; 100°</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Cotovelo muito estendido ou excessivamente fletido.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PASSO 7: PUNHOS -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Grupo B • Passo 7</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Posição dos Punhos</h3>
+              </div>
+              <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">
+                Pontuação Punho: <span id="badge-wrist">1</span> pt(s)
+              </span>
+            </div>
+
+            <div class="cards-grid grid grid-cols-1 sm:grid-cols-2 gap-3" id="wrist-options">
+              <!-- Opção 1: 0-15 -->
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('wrist', 1, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="18" y1="50" x2="56" y2="50" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="56" cy="50" r="4" fill="#0284c7"/>
+                  <line x1="56" y1="50" x2="82" y2="46" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                  <text x="52" y="34" font-size="9" fill="#0284c7" font-weight="bold">0–15°</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">1 ponto</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Flexão ou Extensão entre 0° e 15°</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Punho alinhado ao eixo do antebraço.</p>
+                </div>
+              </div>
+
+              <!-- Opção 2: >15 -->
+              <div class="option-card rounded-xl border border-slate-200 p-3 flex items-center gap-4" onclick="selectOption('wrist', 2, this)">
+                <svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100">
+                  <line x1="18" y1="50" x2="54" y2="50" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="54" cy="50" r="4" fill="#ea580c"/>
+                  <line x1="54" y1="50" x2="76" y2="70" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+                  <text x="56" y="36" font-size="9" fill="#ea580c" font-weight="bold">&gt;15°</text>
+                </svg>
+                <div>
+                  <span class="badge-score text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">2 pontos</span>
+                  <h4 class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">Flexão ou Extensão &gt; 15°</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Angulação acentuada para cima ou para baixo.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ajuste do Punho -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">Ajuste adicional:</span>
+              <button type="button" id="adj-wristTwist" onclick="toggleAdjustment('wristTwist')" class="adj-pill text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">
+                +1 pt • Punho com desvio lateral (radial/ulnar) ou torção (pronação/supinação extrema)
+              </button>
+            </div>
+          </section>
+
+          <!-- PASSO 8: PEGA / ACOPLAMENTO (GRUPO B) -->
+          <section class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Grupo B • Passo 8</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Qualidade da Pega / Acoplamento</h3>
+              </div>
+              <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">
+                Pontuação Pega: <span id="badge-coupling">0</span> pt(s)
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="coupling-options">
+              <div class="option-card selected rounded-xl border border-slate-200 p-3 text-center" onclick="selectOption('coupling', 0, this)">
+                <span class="badge-score text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 pontos</span>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 mt-1.5">Boa</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Alças bem ajustadas e pega firme no centro de gravidade.</p>
+              </div>
+              <div class="option-card rounded-xl border border-slate-200 p-3 text-center" onclick="selectOption('coupling', 1, this)">
+                <span class="badge-score text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">1 ponto</span>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 mt-1.5">Regular</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pega aceitável, mas não ideal (ex.: preensão palmar sem alça).</p>
+              </div>
+              <div class="option-card rounded-xl border border-slate-200 p-3 text-center" onclick="selectOption('coupling', 2, this)">
+                <span class="badge-score text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">2 pontos</span>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 mt-1.5">Ruim</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pega inadequada embora possível (escorregadia ou desconfortável).</p>
+              </div>
+              <div class="option-card rounded-xl border border-slate-200 p-3 text-center" onclick="selectOption('coupling', 3, this)">
+                <span class="badge-score text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">3 pontos</span>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 mt-1.5">Inaceitável</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Sem pega, insegura ou manuseio com outras partes do corpo.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===================================================================
+             SEÇÃO 4: PASSO 9 — ESCORE DE ATIVIDADE (SOMADO APÓS TABELA C)
+             =================================================================== -->
+        <section id="sec-activity" class="step-section bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Etapa Final • Passo 9</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Escore de Atividade (Somado à Tabela C)</h3>
+            </div>
+            <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+              Pontuação Atividade: <span id="badge-activity">0</span> pt(s)
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-600 mb-3">
+            Marque todas as condições presentes na tarefa observada (cada item selecionado adiciona <strong>+1 ponto</strong> ao Escore C):
+          </p>
+
+          <div class="space-y-2.5">
+            <button type="button" id="adj-actStatic" onclick="toggleAdjustment('actStatic')" class="adj-pill w-full text-left p-3 rounded-xl border border-slate-200 text-xs sm:text-sm flex items-center justify-between gap-3">
+              <span><strong>Postura Estática:</strong> Uma ou mais partes do corpo permanecem estáticas (sustentadas sem apoio) por mais de 1 minuto.</span>
+              <span class="font-bold shrink-0 px-2 py-0.5 rounded bg-slate-100 text-slate-700">+1 pt</span>
+            </button>
+
+            <button type="button" id="adj-actRepetitive" onclick="toggleAdjustment('actRepetitive')" class="adj-pill w-full text-left p-3 rounded-xl border border-slate-200 text-xs sm:text-sm flex items-center justify-between gap-3">
+              <span><strong>Ações Repetitivas:</strong> Movimentos repetitivos de pequena amplitude (ex.: repetidos mais de 4 vezes por minuto).</span>
+              <span class="font-bold shrink-0 px-2 py-0.5 rounded bg-slate-100 text-slate-700">+1 pt</span>
+            </button>
+
+            <button type="button" id="adj-actRapid" onclick="toggleAdjustment('actRapid')" class="adj-pill w-full text-left p-3 rounded-xl border border-slate-200 text-xs sm:text-sm flex items-center justify-between gap-3">
+              <span><strong>Mudanças Rápidas / Instabilidade:</strong> Alterações posturais rápidas e amplas ou manutenção de equilíbrio em base instável.</span>
+              <span class="font-bold shrink-0 px-2 py-0.5 rounded bg-slate-100 text-slate-700">+1 pt</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =====================================================================
+           COLUNA DIREITA: PAINEL DE RESULTADO AUTOMÁTICO E MEMÓRIA DE CÁLCULO
+           ===================================================================== -->
+      <aside class="lg:col-span-4 sticky-sidebar lg:sticky lg:top-16 space-y-5">
+
+        <!-- Cartão Principal do Escore Final REBA -->
+        <div id="result-card" class="rounded-2xl border-2 border-emerald-500 bg-white shadow-md overflow-hidden transition-colors duration-300">
+          <div id="result-header" class="bg-emerald-600 text-white px-5 py-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-90">Pontuação Final REBA</span>
+              <span class="text-xs font-medium bg-black/20 px-2.5 py-0.5 rounded-full">Escala 1 – 15</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span id="final-score" class="text-5xl font-extrabold tracking-tight">1</span>
+              <div>
+                <div id="risk-level" class="text-base sm:text-lg font-bold leading-tight">Risco Negligenciável</div>
+                <div id="risk-action" class="text-xs opacity-95 mt-0.5">Nenhuma ação necessária</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Memória de Cálculo Didática (Passo a Passo Matemático) -->
+          <div class="p-5 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
+              Memória de Cálculo (Matrizes REBA)
+            </h4>
+
+            <!-- Bloco Grupo A -->
+            <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3 text-xs">
+              <div class="flex justify-between font-bold text-sky-900 mb-1.5">
+                <span>GRUPO A (Postura + Carga)</span>
+                <span>Escore A = <span id="calc-scoreA" class="text-sm">1</span></span>
+              </div>
+              <div class="grid grid-cols-4 gap-1 text-center text-[11px] text-slate-600">
+                <div class="bg-white rounded p-1.5 border border-sky-100">
+                  <div class="text-slate-400">Tronco</div>
+                  <div id="calc-trunk" class="font-bold text-slate-800">1</div>
+                </div>
+                <div class="bg-white rounded p-1.5 border border-sky-100">
+                  <div class="text-slate-400">Pescoço</div>
+                  <div id="calc-neck" class="font-bold text-slate-800">1</div>
+                </div>
+                <div class="bg-white rounded p-1.5 border border-sky-100">
+                  <div class="text-slate-400">Pernas</div>
+                  <div id="calc-legs" class="font-bold text-slate-800">1</div>
+                </div>
+                <div class="bg-white rounded p-1.5 border border-sky-100">
+                  <div class="text-slate-400">Tabela A</div>
+                  <div id="calc-tableA" class="font-bold text-sky-700">1</div>
+                </div>
+              </div>
+              <div class="mt-2 text-[11px] text-slate-600 flex justify-between">
+                <span>Tabela A (<span id="calc-tableA-copy">1</span>) + Carga/Força (<span id="calc-load">0</span>)</span>
+                <span class="font-semibold text-sky-800">= <span id="calc-scoreA-copy">1</span></span>
+              </div>
+            </div>
+
+            <!-- Bloco Grupo B -->
+            <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs">
+              <div class="flex justify-between font-bold text-indigo-900 mb-1.5">
+                <span>GRUPO B (Membros Sup. + Pega)</span>
+                <span>Escore B = <span id="calc-scoreB" class="text-sm">1</span></span>
+              </div>
+              <div class="grid grid-cols-4 gap-1 text-center text-[11px] text-slate-600">
+                <div class="bg-white rounded p-1.5 border border-indigo-100">
+                  <div class="text-slate-400">Braço</div>
+                  <div id="calc-upperArm" class="font-bold text-slate-800">1</div>
+                </div>
+                <div class="bg-white rounded p-1.5 border border-indigo-100">
+                  <div class="text-slate-400">Antebr.</div>
+                  <div id="calc-lowerArm" class="font-bold text-slate-800">1</div>
+                </div>
+                <div class="bg-white rounded p-1.5 border border-indigo-100">
+                  <div class="text-slate-400">Punho</div>
+                  <div id="calc-wrist" class="font-bold text-slate-800">1</div>
+                </div>
+                <div class="bg-white rounded p-1.5 border border-indigo-100">
+                  <div class="text-slate-400">Tabela B</div>
+                  <div id="calc-tableB" class="font-bold text-indigo-700">1</div>
+                </div>
+              </div>
+              <div class="mt-2 text-[11px] text-slate-600 flex justify-between">
+                <span>Tabela B (<span id="calc-tableB-copy">1</span>) + Pega (<span id="calc-coupling">0</span>)</span>
+                <span class="font-semibold text-indigo-800">= <span id="calc-scoreB-copy">1</span></span>
+              </div>
+            </div>
+
+            <!-- Bloco Tabela C + Atividade -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1.5">
+              <div class="flex justify-between text-slate-700">
+                <span>Cruzamento Tabela C (A=<span id="calc-c-a">1</span> × B=<span id="calc-c-b">1</span>):</span>
+                <span class="font-bold text-slate-900" id="calc-tableC">1</span>
+              </div>
+              <div class="flex justify-between text-slate-700">
+                <span>Escore de Atividade (Passo 9):</span>
+                <span class="font-bold text-emerald-700">+<span id="calc-activity">0</span></span>
+              </div>
+              <div class="border-t border-slate-200 pt-1.5 flex justify-between font-bold text-sm text-slate-900">
+                <span>PONTUAÇÃO FINAL REBA:</span>
+                <span id="calc-final-copy">1</span>
+              </div>
+            </div>
+
+            <!-- Tabela de Referência Rápida dos Níveis de Ação -->
+            <div>
+              <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Escala de Níveis de Ação REBA</h5>
+              <div class="space-y-1 text-[11px]">
+                <div id="scale-row-1" class="flex justify-between px-2.5 py-1 rounded bg-emerald-50 text-emerald-900 font-semibold border border-emerald-200">
+                  <span>1 pt • Negligenciável</span>
+                  <span>Nenhuma ação</span>
+                </div>
+                <div id="scale-row-2" class="flex justify-between px-2.5 py-1 rounded text-slate-600">
+                  <span>2–3 pts • Baixo</span>
+                  <span>Pode ser necessária</span>
+                </div>
+                <div id="scale-row-3" class="flex justify-between px-2.5 py-1 rounded text-slate-600">
+                  <span>4–7 pts • Médio</span>
+                  <span>Ação necessária</span>
+                </div>
+                <div id="scale-row-4" class="flex justify-between px-2.5 py-1 rounded text-slate-600">
+                  <span>8–10 pts • Alto</span>
+                  <span>Em breve</span>
+                </div>
+                <div id="scale-row-5" class="flex justify-between px-2.5 py-1 rounded text-slate-600">
+                  <span>11–15 pts • Muito Alto</span>
+                  <span>Imediatamente</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       RODAPÉ ACADÊMICO E CRÉDITOS DE AUTORIA (PROF. THIAGO MORENO)
+       ========================================================================= -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <div>
+        <p class="font-bold text-slate-800">
+          Calculadora Ergonômica REBA — Idealização e Desenvolvimento: Prof. Thiago Moreno
+        </p>
+        <p class="mt-0.5 text-slate-500">
+          Material pedagógico desenvolvido exclusivamente para estudo e aplicação prática em aulas ministradas pelo Prof. Thiago Moreno.
+        </p>
+      </div>
+      <div class="text-center sm:text-right text-slate-500">
+        <p>Referência: Hignett, S., &amp; McAtamney, L. (2000). <em>Rapid Entire Body Assessment (REBA)</em>. Applied Ergonomics, 31(2), 201–205.</p>
+        <p class="mt-0.5">Correlação normativa: Norma Regulamentadora n.º 17 (NR-17 — Ergonomia).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       LÓGICA MATEMÁTICA OFICIAL REBA (TABELAS A, B E C) E INTERATIVIDADE
+       ========================================================================= -->
+  <script>
+    /**
+     * Matrizes oficiais do método REBA (Hignett & McAtamney, 2000)
+     * Tabela A: [Tronco 1..5][Pescoço 1..3][Pernas 1..4]
+     */
+    const TABLE_A = {
+      1: {
+        1: [1, 2, 3, 4],
+        2: [1, 2, 3, 4],
+        3: [3, 3, 5, 6]
+      },
+      2: {
+        1: [2, 3, 4, 5],
+        2: [3, 4, 5, 6],
+        3: [4, 5, 6, 7]
+      },
+      3: {
+        1: [2, 4, 5, 6],
+        2: [4, 5, 6, 7],
+        3: [5, 6, 7, 8]
+      },
+      4: {
+        1: [3, 5, 6, 7],
+        2: [5, 6, 7, 8],
+        3: [6, 7, 8, 9]
+      },
+      5: {
+        1: [4, 6, 7, 8],
+        2: [6, 7, 8, 9],
+        3: [7, 8, 9, 9]
+      }
+    };
+
+    /**
+     * Tabela B: [Braço 1..6][Antebraço 1..2][Punho 1..3]
+     */
+    const TABLE_B = {
+      1: {
+        1: [1, 2, 2],
+        2: [1, 2, 3]
+      },
+      2: {
+        1: [1, 2, 3],
+        2: [2, 3, 4]
+      },
+      3: {
+        1: [3, 4, 5],
+        2: [4, 5, 5]
+      },
+      4: {
+        1: [4, 5, 5],
+        2: [5, 6, 7]
+      },
+      5: {
+        1: [6, 7, 8],
+        2: [7, 8, 8]
+      },
+      6: {
+        1: [7, 8, 8],
+        2: [8, 9, 9]
+      }
+    };
+
+    /**
+     * Tabela C: [Score A 1..12][Score B 1..12]
+     */
+    const TABLE_C = {
+      1:  [1, 1, 1, 2, 3, 3, 4, 5, 6, 7, 7, 7],
+      2:  [1, 2, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8],
+      3:  [2, 3, 3, 3, 4, 5, 6, 7, 7, 8, 8, 8],
+      4:  [3, 4, 4, 4, 5, 6, 7, 8, 8, 9, 9, 9],
+      5:  [4, 4, 4, 5, 6, 7, 8, 8, 9, 9, 9, 9],
+      6:  [6, 6, 6, 7, 8, 8, 9, 9, 10, 10, 10, 10],
+      7:  [7, 7, 7, 8, 9, 9, 9, 10, 10, 11, 11, 11],
+      8:  [8, 8, 8, 9, 10, 10, 10, 10, 10, 11, 11, 11],
+      9:  [9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12],
+      10: [10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 12],
+      11: [11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12],
+      12: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+    };
+
+    // Estado da avaliação
+    const state = {
+      trunk: 1,
+      trunkTwist: false,
+      neck: 1,
+      neckTwist: false,
+      legs: 1,
+      kneeFlex: 0,
+      load: 0,
+      loadShock: false,
+      upperArm: 1,
+      shoulderRaised: false,
+      armAbducted: false,
+      armSupported: false,
+      lowerArm: 1,
+      wrist: 1,
+      wristTwist: false,
+      coupling: 0,
+      actStatic: false,
+      actRepetitive: false,
+      actRapid: false
+    };
+
+    // Inicializa data atual
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('evalDate');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+      recalculateREBA();
+    });
+
+    // Seleção de cartão postural principal
+    function selectOption(group, value, element) {
+      state[group] = value;
+      const container = document.getElementById(`${group}-options`);
+      if (container) {
+        container.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
+      }
+      if (element) {
+        element.classList.add('selected');
+      }
+      recalculateREBA();
+    }
+
+    // Seleção de flexão de joelhos (0, +1, +2)
+    function selectKneeFlex(val) {
+      state.kneeFlex = val;
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`knee-${i}`);
+        if (btn) {
+          btn.classList.toggle('active', i === val);
+        }
+      });
+      recalculateREBA();
+    }
+
+    // Alternância de ajustes booleanos (+1 ou -1)
+    function toggleAdjustment(key) {
+      state[key] = !state[key];
+      const btn = document.getElementById(`adj-${key}`);
+      if (btn) {
+        if (key === 'armSupported') {
+          btn.classList.toggle('active-negative', state[key]);
+        } else {
+          btn.classList.toggle('active', state[key]);
+        }
+      }
+      recalculateREBA();
+    }
+
+    // Navegação por abas (Passo a Passo ou Visão Completa)
+    function setViewStep(step) {
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        tab.classList.remove('active');
+        tab.classList.add('text-slate-700');
+      });
+      const activeTab = document.getElementById(`tab-${step}`);
+      if (activeTab) {
+        activeTab.classList.add('active');
+        activeTab.classList.remove('text-slate-700');
+      }
+
+      const sections = {
+        context: document.getElementById('sec-context'),
+        groupA: document.getElementById('sec-groupA'),
+        groupB: document.getElementById('sec-groupB'),
+        activity: document.getElementById('sec-activity')
+      };
+
+      if (step === 'all') {
+        Object.values(sections).forEach(sec => sec && (sec.style.display = 'block'));
+      } else {
+        Object.entries(sections).forEach(([k, sec]) => {
+          if (sec) sec.style.display = (k === step) ? 'block' : 'none';
+        });
+      }
+    }
+
+    // Cálculo completo do método REBA
+    function recalculateREBA() {
+      // 1. Pontuações do Grupo A
+      const trunkScore = Math.min(5, Math.max(1, state.trunk + (state.trunkTwist ? 1 : 0)));
+      const neckScore  = Math.min(3, Math.max(1, state.neck + (state.neckTwist ? 1 : 0)));
+      const legsScore  = Math.min(4, Math.max(1, state.legs + state.kneeFlex));
+      const loadScore  = Math.min(3, Math.max(0, state.load + (state.loadShock ? 1 : 0)));
+
+      // Consulta Tabela A
+      const tableAVal = TABLE_A[trunkScore][neckScore][legsScore - 1];
+      const scoreA = Math.min(12, Math.max(1, tableAVal + loadScore));
+
+      // 2. Pontuações do Grupo B
+      let rawUpperArm = state.upperArm
+        + (state.shoulderRaised ? 1 : 0)
+        + (state.armAbducted ? 1 : 0)
+        - (state.armSupported ? 1 : 0);
+      const upperArmScore = Math.min(6, Math.max(1, rawUpperArm));
+      const lowerArmScore = Math.min(2, Math.max(1, state.lowerArm));
+      const wristScore    = Math.min(3, Math.max(1, state.wrist + (state.wristTwist ? 1 : 0)));
+      const couplingScore = Math.min(3, Math.max(0, state.coupling));
+
+      // Consulta Tabela B
+      const tableBVal = TABLE_B[upperArmScore][lowerArmScore][wristScore - 1];
+      const scoreB = Math.min(12, Math.max(1, tableBVal + couplingScore));
+
+      // 3. Consulta Tabela C + Atividade
+      const tableCVal = TABLE_C[scoreA][scoreB - 1];
+      const activityScore = (state.actStatic ? 1 : 0)
+        + (state.actRepetitive ? 1 : 0)
+        + (state.actRapid ? 1 : 0);
+
+      const finalScore = Math.min(15, Math.max(1, tableCVal + activityScore));
+
+      // Atualiza badges individuais
+      document.getElementById('badge-trunk').textContent = trunkScore;
+      document.getElementById('badge-neck').textContent = neckScore;
+      document.getElementById('badge-legs').textContent = legsScore;
+      document.getElementById('badge-load').textContent = loadScore;
+      document.getElementById('badge-upperArm').textContent = upperArmScore;
+      document.getElementById('badge-lowerArm').textContent = lowerArmScore;
+      document.getElementById('badge-wrist').textContent = wristScore;
+      document.getElementById('badge-coupling').textContent = couplingScore;
+      document.getElementById('badge-activity').textContent = activityScore;
+
+      // Atualiza memória de cálculo
+      document.getElementById('calc-trunk').textContent = trunkScore;
+      document.getElementById('calc-neck').textContent = neckScore;
+      document.getElementById('calc-legs').textContent = legsScore;
+      document.getElementById('calc-tableA').textContent = tableAVal;
+      document.getElementById('calc-tableA-copy').textContent = tableAVal;
+      document.getElementById('calc-load').textContent = loadScore;
+      document.getElementById('calc-scoreA').textContent = scoreA;
+      document.getElementById('calc-scoreA-copy').textContent = scoreA;
+
+      document.getElementById('calc-upperArm').textContent = upperArmScore;
+      document.getElementById('calc-lowerArm').textContent = lowerArmScore;
+      document.getElementById('calc-wrist').textContent = wristScore;
+      document.getElementById('calc-tableB').textContent = tableBVal;
+      document.getElementById('calc-tableB-copy').textContent = tableBVal;
+      document.getElementById('calc-coupling').textContent = couplingScore;
+      document.getElementById('calc-scoreB').textContent = scoreB;
+      document.getElementById('calc-scoreB-copy').textContent = scoreB;
+
+      document.getElementById('calc-c-a').textContent = scoreA;
+      document.getElementById('calc-c-b').textContent = scoreB;
+      document.getElementById('calc-tableC').textContent = tableCVal;
+      document.getElementById('calc-activity').textContent = activityScore;
+      document.getElementById('calc-final-copy').textContent = finalScore;
+      document.getElementById('final-score').textContent = finalScore;
+
+      // Atualiza classificação visual e nível de ação
+      updateRiskClassification(finalScore);
+    }
+
+    function updateRiskClassification(score) {
+      const card = document.getElementById('result-card');
+      const header = document.getElementById('result-header');
+      const levelEl = document.getElementById('risk-level');
+      const actionEl = document.getElementById('risk-action');
+
+      // Reseta destaque da tabela de escala
+      for (let i = 1; i <= 5; i++) {
+        const row = document.getElementById(`scale-row-${i}`);
+        if (row) {
+          row.className = 'flex justify-between px-2.5 py-1 rounded text-slate-600';
+        }
+      }
+
+      let borderClass = 'border-emerald-500';
+      let headerClass = 'bg-emerald-600 text-white px-5 py-4';
+      let levelText = 'Risco Negligenciável';
+      let actionText = 'Nenhuma ação necessária';
+      let activeRow = 1;
+      let rowHighlight = 'bg-emerald-50 text-emerald-900 font-semibold border border-emerald-200';
+
+      if (score >= 2 && score <= 3) {
+        borderClass = 'border-lime-500';
+        headerClass = 'bg-lime-600 text-white px-5 py-4';
+        levelText = 'Risco Baixo';
+        actionText = 'Ação pode ser necessária';
+        activeRow = 2;
+        rowHighlight = 'bg-lime-50 text-lime-900 font-semibold border border-lime-200';
+      } else if (score >= 4 && score <= 7) {
+        borderClass = 'border-amber-500';
+        headerClass = 'bg-amber-500 text-slate-950 px-5 py-4';
+        levelText = 'Risco Médio';
+        actionText = 'Ação necessária (investigar e intervir)';
+        activeRow = 3;
+        rowHighlight = 'bg-amber-50 text-amber-900 font-semibold border border-amber-200';
+      } else if (score >= 8 && score <= 10) {
+        borderClass = 'border-orange-600';
+        headerClass = 'bg-orange-600 text-white px-5 py-4';
+        levelText = 'Risco Alto';
+        actionText = 'Ação necessária em breve';
+        activeRow = 4;
+        rowHighlight = 'bg-orange-50 text-orange-900 font-semibold border border-orange-200';
+      } else if (score >= 11) {
+        borderClass = 'border-red-600';
+        headerClass = 'bg-red-600 text-white px-5 py-4';
+        levelText = 'Risco Muito Alto';
+        actionText = 'Ação necessária imediatamente';
+        activeRow = 5;
+        rowHighlight = 'bg-red-50 text-red-900 font-semibold border border-red-200';
+      }
+
+      card.className = `rounded-2xl border-2 ${borderClass} bg-white shadow-md overflow-hidden transition-colors duration-300`;
+      header.className = headerClass;
+      levelEl.textContent = levelText;
+      actionEl.textContent = actionText;
+
+      const targetRow = document.getElementById(`scale-row-${activeRow}`);
+      if (targetRow) {
+        targetRow.className = `flex justify-between px-2.5 py-1 rounded ${rowHighlight}`;
+      }
+    }
+
+    // Carrega um estudo de caso típico para demonstração em sala de aula
+    function loadExampleData() {
+      resetCalculator(false);
+
+      document.getElementById('taskName').value = 'Abastecimento manual de caixas em esteira baixa';
+      document.getElementById('sectorName').value = 'Expedição / Logística (GSE-04)';
+      document.getElementById('evaluatorName').value = 'Turma Engenharia de Segurança — Aula Prof. Thiago Moreno';
+      document.getElementById('activityDesc').value = 'Trabalhador retira caixas de 12 kg de palete próximo ao piso, realiza flexão acentuada do tronco com leve rotação e deposita sobre esteira rolante a 55 cm de altura, cerca de 6 ciclos por minuto.';
+      document.getElementById('nr17Custom').value = 'Subitens 17.5.2 (manuseio manual de cargas) e 17.6.1 (altura do plano de trabalho).';
+      document.getElementById('techNotes').value = 'Recomenda-se instalar mesa pantográfica elevatória para manter o nível das caixas na faixa entre 75 cm e 95 cm do piso, eliminando a flexão extrema do tronco e reduzindo a rotação.';
+
+      // Marca checkboxes da NR-17
+      const nrChecks = document.querySelectorAll('.nr17-item');
+      if (nrChecks[0]) nrChecks[0].checked = true;
+      if (nrChecks[1]) nrChecks[1].checked = true;
+      if (nrChecks[2]) nrChecks[2].checked = true;
+
+      // Configura posturas do caso exemplo
+      const trunkCards = document.querySelectorAll('#trunk-options .option-card');
+      selectOption('trunk', 4, trunkCards[3]); // Flexão >60
+      toggleAdjustment('trunkTwist'); // +1 torção
+
+      const neckCards = document.querySelectorAll('#neck-options .option-card');
+      selectOption('neck', 2, neckCards[1]); // Flexão >20
+
+      const legsCards = document.querySelectorAll('#legs-options .option-card');
+      selectOption('legs', 1, legsCards[0]);
+      selectKneeFlex(1); // Flexão joelhos 30-60
+
+      const loadCards = document.querySelectorAll('#load-options .option-card');
+      selectOption('load', 2, loadCards[2]); // >10 kg
+
+      const armCards = document.querySelectorAll('#upperArm-options .option-card');
+      selectOption('upperArm', 3, armCards[2]); // Flexão 45-90
+
+      const forearmCards = document.querySelectorAll('#lowerArm-options .option-card');
+      selectOption('lowerArm', 2, forearmCards[1]); // <60 ou >100
+
+      const wristCards = document.querySelectorAll('#wrist-options .option-card');
+      selectOption('wrist', 2, wristCards[1]); // >15
+
+      const couplingCards = document.querySelectorAll('#coupling-options .option-card');
+      selectOption('coupling', 1, couplingCards[1]); // Regular
+
+      toggleAdjustment('actRepetitive'); // >4x/min
+      setViewStep('all');
+    }
+
+    // Limpa todos os campos e retorna o REBA ao estado inicial (1 pt)
+    function resetCalculator(clearFields = true) {
+      if (clearFields) {
+        document.getElementById('taskName').value = '';
+        document.getElementById('sectorName').value = '';
+        document.getElementById('evaluatorName').value = '';
+        document.getElementById('activityDesc').value = '';
+        document.getElementById('nr17Custom').value = '';
+        document.getElementById('techNotes').value = '';
+        document.querySelectorAll('.nr17-item').forEach(cb => (cb.checked = false));
+      }
+
+      // Reseta estado
+      Object.assign(state, {
+        trunk: 1,
+        trunkTwist: false,
+        neck: 1,
+        neckTwist: false,
+        legs: 1,
+        kneeFlex: 0,
+        load: 0,
+        loadShock: false,
+        upperArm: 1,
+        shoulderRaised: false,
+        armAbducted: false,
+        armSupported: false,
+        lowerArm: 1,
+        wrist: 1,
+        wristTwist: false,
+        coupling: 0,
+        actStatic: false,
+        actRepetitive: false,
+        actRapid: false
+      });
+
+      // Reseta seleção visual dos cartões (primeiro cartão de cada grupo)
+      ['trunk', 'neck', 'legs', 'load', 'upperArm', 'lowerArm', 'wrist', 'coupling'].forEach(group => {
+        const cards = document.querySelectorAll(`#${group}-options .option-card`);
+        cards.forEach((c, idx) => c.classList.toggle('selected', idx === 0));
+      });
+
+      // Reseta pílulas de ajuste
+      document.querySelectorAll('.adj-pill').forEach(pill => {
+        pill.classList.remove('active', 'active-negative');
+      });
+      const kneeZero = document.getElementById('knee-0');
+      if (kneeZero) kneeZero.classList.add('active');
+
+      recalculateREBA();
+    }
+  </script>
+</body>
+</html>
