@@ -1,0 +1,185 @@
+# GUIA_REBA.md — Critérios Visuais, Exemplos Práticos e Apoio à NR17
+
+Este guia complementar foi criado para acompanhar a **Calculadora REBA** (idealizada pelo **Prof. Thiago Moreno** para estudo e prática em sala de aula). O objetivo aqui é ajudar você a refinar o olhar observacional: entender **o que olhar em cada ângulo**, **quando somar ajustes posturais** e **como ler casos práticos** antes de lançar os valores na calculadora.
+
+---# GUIA_REBA.md — Critérios Visuais, Exemplos Práticos e Apoio à NR17
+
+Este guia complementar foi criado para acompanhar a **Calculadora REBA** (idealizada pelo **Prof. Thiago Moreno** para estudo e prática em sala de aula). O objetivo aqui é ajudar você a refinar o olhar observacional: entender **o que olhar em cada ângulo**, **quando somar ajustes posturais** e **como ler casos práticos** antes de lançar os valores na calculadora.
+
+---
+
+## 1. Preparação antes de pontuar
+
+1. **Observe o ciclo completo da tarefa:** assista à atividade por vários ciclos (ou intervalos representativos, quando não há ciclo fixo).
+2. **Escolha as posturas críticas ou mais representativas:** priorize momentos com maior amplitude angular, maior esforço ou maior permanência.
+3. **Defina o lado avaliado:** avalie o lado mais exigido ou, em caso de dúvida/assimetria relevante, analise ambos os lados.
+4. **Combine vistas quando possível:** o perfil ajuda a ler flexão e extensão; a vista frontal e posterior ajuda a flagrar inclinação lateral, torção, abdução e elevação de ombro.
+
+---
+
+## 2. Critérios visuais finos por segmento
+
+### Grupo A: Tronco, Pescoço e Pernas
+
+* **Tronco (ângulo em relação à vertical):**
+  * Observe a linha entre o quadril e os ombros na vista lateral.
+  * Faixas angulares de referência: ereto (`1`), leve inclinação/extensão de `0°` a `20°` (`2`), inclinação de `>20°` até `60°` ou extensão `>20°` (`3`), e flexão profunda `>60°` (`4`).
+  * **Ajuste fino:** verifique de frente ou de trás se há **torção** ou **inclinação lateral** do tronco — isso adiciona pontuação extra ao escore base do tronco.
+* **Pescoço:**
+  * Avalie o alinhamento da cabeça em relação ao tronco (ex.: flexão de `0°` a `20°` vs. flexão `>20°` ou extensão).
+  * **Ajuste fino:** olhe se a pessoa gira (rotação) ou inclina lateralmente o pescoço para acompanhar o alvo ou o monitor/carga.
+* **Pernas:**
+  * Observe o apoio dos pés e a flexão dos joelhos.
+  * **Ajuste fino:** apoio bilateral estável tende a pontuar menos; apoio unilateral, base instável ou flexão de joelhos aumentam a pontuação conforme o grau de flexão (por exemplo, flexão entre `30°` e `60°` ou acima de `60°`).
+
+### Grupo B: Braços, Antebraços e Punhos
+
+* **Braços (ombro/braço em relação ao eixo do tronco):**
+  * Observe a elevação para frente (flexão) ou para trás (extensão). Faixas de referência incluem até `20°` de extensão/flexão (`1`), extensão `>20°` ou flexão `>20°` até `45°` (`2`), flexão `>45°` até `90°` (`3`) e flexão `>90°` (`4`).
+  * **Ajuste fino:** confira se há **abdução** (afastar o braço para o lado), **rotação** ou **elevação do ombro** ("encolher" o ombro), além de verificar se há **apoio ou alívio do peso do braço** (o que pode reduzir a pontuação).
+* **Antebraços:**
+  * Avalie a angulação do cotovelo, observando se o antebraço está dentro da faixa intermediária usual (em torno de `60°` a `100°`) ou fora dela (mais fechado ou mais estendido).
+* **Punhos:**
+  * Observe flexão e extensão do punho.
+  * **Ajuste fino:** verifique **desvio lateral** (radial ou ulnar) ou **torção** do punho, que acrescentam ajuste à pontuação base.
+
+---
+
+## 3. Carga/Força, Pega (Acoplamento) e Fator de Atividade
+
+* **Carga / Força:** considere o peso manuseado ou a força exigida, além de **choques ou aplicação brusca de força** (quando a carga entra de repente ou exige arrancada súbita, há acréscimo).
+* **Pega / Acoplamento:** avalie como a mão (ou o corpo) segura o objeto ou ferramenta:
+  * **Boa (`0`):** pega firme e bem ajustada com alça/encaixe adequado e posição neutra/média da mão.
+  * **Razoável (`+1`):** pega aceitável mas não ideal, ou pega aceitável usando outra parte do corpo.
+  * **Ruim (`+2`):** pega possível, porém não aceitável (ex.: caixa larga ou sem alça confortável).
+  * **Inaceitável (`+3`):** pega insegura ou desajeitada, sem possibilidade de pega manual adequada ou uso de outra parte do corpo de forma inaceitável.
+* **Atividade (até `+3` no método):** some `+1` para cada condição presente na postura avaliada:
+  1. Uma ou mais partes do corpo permanecem **estáticas** por mais de 1 minuto;
+  2. Movimentos **repetitivos** de pequena amplitude ocorrem mais de 4 vezes por minuto (excluindo ações repetitivas curtas e isoladas de curta duração conforme a regra do método);
+  3. A ação provoca **mudanças rápidas ou amplas de postura** ou ocorre sobre **base instável**.
+
+---
+
+## 4. Exemplos práticos resolvidos passo a passo
+
+### Exemplo 1: Conferência e montagem leve em bancada regulada (risco baixo / médio)
+* **Cenário:** trabalhador em pé, com apoio estável dos dois pés, tronco levemente inclinado (`0°` a `20°`) sem torção, pescoço com leve flexão (`0°` a `20°`), braços levemente flexionados (`0°` a `20°`) com antebraços próximos à faixa intermediária e punhos com leve angulação sem desvio relevante. Peça leve (`< 5 kg`), pega razoável e sem postura estática prolongada, repetitividade intensa ou instabilidade.
+* **Como ler no método:** como os segmentos ficam próximos de faixas leves e não há carga elevada nem fatores extras de atividade acumulados, o escore final tende a ficar nas faixas iniciais do REBA (**risco baixo ou médio**, a depender do cruzamento exato na Tabela C e de eventuais ajustes).
+* **Leitura prática:** mesmo quando o resultado dá baixo ou médio, vale registrar as observações do posto para prevenir desvios ao longo da jornada.
+
+### Exemplo 2: Reabastecimento de caixas a partir de nível baixo com giro e repetição (risco alto)
+* **Cenário:** trabalhador apanha caixas de cerca de `9 kg` em um nível baixo e as posiciona em prateleira intermediária. Na coleta, o tronco inclina além de `60°` com leve torção, o pescoço inclina para baixo, os joelhos flexionam, o braço sobe durante a colocação, a pega é razoável pelo formato da caixa e o ciclo se repete com frequência.
+* **Como ler no método:**
+  * **Grupo A:** flexão acentuada do tronco (`>60°`) + torção eleva o escore do tronco, somando-se à pontuação do pescoço, das pernas e da carga manuseada.
+  * **Grupo B:** elevação do braço + angulação de antebraço/punho e pega razoável (`+1`) elevam o escore do grupo.
+  * **Tabela C + Atividade:** o cruzamento na Tabela C somado ao acréscimo de atividade (repetição frequente) coloca a tarefa na faixa de **risco alto**, exigindo intervenção em breve (ex.: elevar a altura de pega, reduzir torções, melhorar a pega e revisar a frequência).
+
+---
+
+## 5. Como conectar o REBA à NR17 e às observações de campo
+
+* **Triagem não substitui análise completa:** o REBA foca na carga postural e biomecânica observada em momentos críticos. Na prática da **NR17**, ele ajuda a embasar evidências posturais, mas deve caminhar junto com a descrição real da tarefa, organização do trabalho, ritmo, mobiliário, ferramentas, levantamento/transporte de cargas e os desdobramentos da **AEP** / **AET** e do **PGR**.
+* **Use os campos de texto com intenção técnica:**
+  * **Descrição da atividade:** registre o que a pessoa faz, com quais objetos/equipamentos, em qual sequência e em qual condição do posto.
+  * **Itens da NR17:** anote os dispositivos ou temas da norma relacionados ao problema observado para facilitar o debate em aula e a elaboração de planos de ação.
+  * **Observações:** registre detalhes visuais que o número sozinho não mostra (ex.: altura inadequada da superfície, falta de pega anatômica, espaço restrito para os pés, variações entre turnos).
+
+---
+
+## Leitura final: tabela de faixas do REBA
+
+| Pontuação final | Nível de risco | Ação recomendada |
+| :--- | :--- | :--- |
+| **1** | Negligenciável | Nenhuma ação necessária |
+| **2 a 3** | Baixo | Ação pode ser necessária |
+| **4 a 7** | Médio | Ação necessária |
+| **8 a 10** | Alto | Ação necessária em breve |
+| **11 a 15** | Muito alto | Ação necessária imediatamente |
+
+## 1. Preparação antes de pontuar
+
+1. **Observe o ciclo completo da tarefa:** assista à atividade por vários ciclos (ou intervalos representativos, quando não há ciclo fixo).
+2. **Escolha as posturas críticas ou mais representativas:** priorize momentos com maior amplitude angular, maior esforço ou maior permanência.
+3. **Defina o lado avaliado:** avalie o lado mais exigido ou, em caso de dúvida/assimetria relevante, analise ambos os lados.
+4. **Combine vistas quando possível:** o perfil ajuda a ler flexão e extensão; a vista frontal e posterior ajuda a flagrar inclinação lateral, torção, abdução e elevação de ombro.
+
+---
+
+## 2. Critérios visuais finos por segmento
+
+### Grupo A: Tronco, Pescoço e Pernas
+
+* **Tronco (ângulo em relação à vertical):**
+  * Observe a linha entre o quadril e os ombros na vista lateral.
+  * Faixas angulares de referência: ereto (`1`), leve inclinação/extensão de `0°` a `20°` (`2`), inclinação de `>20°` até `60°` ou extensão `>20°` (`3`), e flexão profunda `>60°` (`4`).
+  * **Ajuste fino:** verifique de frente ou de trás se há **torção** ou **inclinação lateral** do tronco — isso adiciona pontuação extra ao escore base do tronco.
+* **Pescoço:**
+  * Avalie o alinhamento da cabeça em relação ao tronco (ex.: flexão de `0°` a `20°` vs. flexão `>20°` ou extensão).
+  * **Ajuste fino:** olhe se a pessoa gira (rotação) ou inclina lateralmente o pescoço para acompanhar o alvo ou o monitor/carga.
+* **Pernas:**
+  * Observe o apoio dos pés e a flexão dos joelhos.
+  * **Ajuste fino:** apoio bilateral estável tende a pontuar menos; apoio unilateral, base instável ou flexão de joelhos aumentam a pontuação conforme o grau de flexão (por exemplo, flexão entre `30°` e `60°` ou acima de `60°`).
+
+### Grupo B: Braços, Antebraços e Punhos
+
+* **Braços (ombro/braço em relação ao eixo do tronco):**
+  * Observe a elevação para frente (flexão) ou para trás (extensão). Faixas de referência incluem até `20°` de extensão/flexão (`1`), extensão `>20°` ou flexão `>20°` até `45°` (`2`), flexão `>45°` até `90°` (`3`) e flexão `>90°` (`4`).
+  * **Ajuste fino:** confira se há **abdução** (afastar o braço para o lado), **rotação** ou **elevação do ombro** ("encolher" o ombro), além de verificar se há **apoio ou alívio do peso do braço** (o que pode reduzir a pontuação).
+* **Antebraços:**
+  * Avalie a angulação do cotovelo, observando se o antebraço está dentro da faixa intermediária usual (em torno de `60°` a `100°`) ou fora dela (mais fechado ou mais estendido).
+* **Punhos:**
+  * Observe flexão e extensão do punho.
+  * **Ajuste fino:** verifique **desvio lateral** (radial ou ulnar) ou **torção** do punho, que acrescentam ajuste à pontuação base.
+
+---
+
+## 3. Carga/Força, Pega (Acoplamento) e Fator de Atividade
+
+* **Carga / Força:** considere o peso manuseado ou a força exigida, além de **choques ou aplicação brusca de força** (quando a carga entra de repente ou exige arrancada súbita, há acréscimo).
+* **Pega / Acoplamento:** avalie como a mão (ou o corpo) segura o objeto ou ferramenta:
+  * **Boa (`0`):** pega firme e bem ajustada com alça/encaixe adequado e posição neutra/média da mão.
+  * **Razoável (`+1`):** pega aceitável mas não ideal, ou pega aceitável usando outra parte do corpo.
+  * **Ruim (`+2`):** pega possível, porém não aceitável (ex.: caixa larga ou sem alça confortável).
+  * **Inaceitável (`+3`):** pega insegura ou desajeitada, sem possibilidade de pega manual adequada ou uso de outra parte do corpo de forma inaceitável.
+* **Atividade (até `+3` no método):** some `+1` para cada condição presente na postura avaliada:
+  1. Uma ou mais partes do corpo permanecem **estáticas** por mais de 1 minuto;
+  2. Movimentos **repetitivos** de pequena amplitude ocorrem mais de 4 vezes por minuto (excluindo ações repetitivas curtas e isoladas de curta duração conforme a regra do método);
+  3. A ação provoca **mudanças rápidas ou amplas de postura** ou ocorre sobre **base instável**.
+
+---
+
+## 4. Exemplos práticos resolvidos passo a passo
+
+### Exemplo 1: Conferência e montagem leve em bancada regulada (risco baixo / médio)
+* **Cenário:** trabalhador em pé, com apoio estável dos dois pés, tronco levemente inclinado (`0°` a `20°`) sem torção, pescoço com leve flexão (`0°` a `20°`), braços levemente flexionados (`0°` a `20°`) com antebraços próximos à faixa intermediária e punhos com leve angulação sem desvio relevante. Peça leve (`< 5 kg`), pega razoável e sem postura estática prolongada, repetitividade intensa ou instabilidade.
+* **Como ler no método:** como os segmentos ficam próximos de faixas leves e não há carga elevada nem fatores extras de atividade acumulados, o escore final tende a ficar nas faixas iniciais do REBA (**risco baixo ou médio**, a depender do cruzamento exato na Tabela C e de eventuais ajustes).
+* **Leitura prática:** mesmo quando o resultado dá baixo ou médio, vale registrar as observações do posto para prevenir desvios ao longo da jornada.
+
+### Exemplo 2: Reabastecimento de caixas a partir de nível baixo com giro e repetição (risco alto)
+* **Cenário:** trabalhador apanha caixas de cerca de `9 kg` em um nível baixo e as posiciona em prateleira intermediária. Na coleta, o tronco inclina além de `60°` com leve torção, o pescoço inclina para baixo, os joelhos flexionam, o braço sobe durante a colocação, a pega é razoável pelo formato da caixa e o ciclo se repete com frequência.
+* **Como ler no método:**
+  * **Grupo A:** flexão acentuada do tronco (`>60°`) + torção eleva o escore do tronco, somando-se à pontuação do pescoço, das pernas e da carga manuseada.
+  * **Grupo B:** elevação do braço + angulação de antebraço/punho e pega razoável (`+1`) elevam o escore do grupo.
+  * **Tabela C + Atividade:** o cruzamento na Tabela C somado ao acréscimo de atividade (repetição frequente) coloca a tarefa na faixa de **risco alto**, exigindo intervenção em breve (ex.: elevar a altura de pega, reduzir torções, melhorar a pega e revisar a frequência).
+
+---
+
+## 5. Como conectar o REBA à NR17 e às observações de campo
+
+* **Triagem não substitui análise completa:** o REBA foca na carga postural e biomecânica observada em momentos críticos. Na prática da **NR17**, ele ajuda a embasar evidências posturais, mas deve caminhar junto com a descrição real da tarefa, organização do trabalho, ritmo, mobiliário, ferramentas, levantamento/transporte de cargas e os desdobramentos da **AEP** / **AET** e do **PGR**.
+* **Use os campos de texto com intenção técnica:**
+  * **Descrição da atividade:** registre o que a pessoa faz, com quais objetos/equipamentos, em qual sequência e em qual condição do posto.
+  * **Itens da NR17:** anote os dispositivos ou temas da norma relacionados ao problema observado para facilitar o debate em aula e a elaboração de planos de ação.
+  * **Observações:** registre detalhes visuais que o número sozinho não mostra (ex.: altura inadequada da superfície, falta de pega anatômica, espaço restrito para os pés, variações entre turnos).
+
+---
+
+## Leitura final: tabela de faixas do REBA
+
+| Pontuação final | Nível de risco | Ação recomendada |
+| :--- | :--- | :--- |
+| **1** | Negligenciável | Nenhuma ação necessária |
+| **2 a 3** | Baixo | Ação pode ser necessária |
+| **4 a 7** | Médio | Ação necessária |
+| **8 a 10** | Alto | Ação necessária em breve |
+| **11 a 15** | Muito alto | Ação necessária imediatamente |
