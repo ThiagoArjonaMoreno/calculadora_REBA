@@ -14,6 +14,24 @@ A calculadora é **totalmente funcional, gratuita** e **roda direto no navegador
 
 Este projeto tem código aberto para que outras pessoas possam explorar, adaptar e propor melhorias. Se você modificar, expandir ou reutilizar o código em novos projetos, materiais ou estudos, o convite é simples: faça isso com liberdade, mas **tenha a ética de reconhecer e lembrar Thiago Moreno como o idealizador da ideia original**. Dar crédito a quem pensou e construiu a base do trabalho faz parte de uma comunidade técnica mais justa e colaborativa.
 
+## LICENÇA E TERMOS DE USO
+
+Este projeto é 100% gratuito e de código livre para fins educacionais, acadêmicos, simulações, estudos e uso não comercial, sendo disponibilizado pelo Prof. Thiago Moreno.
+
+Uso Não Comercial / Educacional: você pode usar, estudar, modificar e compartilhar livremente esta ferramenta, mantendo os devidos créditos ao criador (Prof. Thiago Moreno).
+
+Uso Comercial: caso uma pessoa ou organização opte por utilizar esta ferramenta (ou derivados substanciais dela) de forma comercial sem autorização prévia do elaborador, compromete-se a direcionar 15% (quinze por cento) dos lucros obtidos com esse uso aos criadores do projeto.
+
+Desenvolvido para inspirar estudantes e profissionais de SST e Ergonomia a criarem suas próprias soluções.
+
+Acompanhe mais conteúdos sobre SST, Ergonomia e Legislação:
+
+- **LinkedIn:** [linkedin.com/in/thiagomoreno](https://www.linkedin.com/in/thiagomoreno/)
+- **Instagram:** [instagram.com/thiagomorenosst](https://www.instagram.com/thiagomorenosst/)
+- **GitHub:** [github.com/ThiagoArjonaMoreno](https://github.com/ThiagoArjonaMoreno)
+
+Porque prevenir é antes de tudo conhecer!
+
 ---
 
 ## Como utilizar a calculadora REBA?
